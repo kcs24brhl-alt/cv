@@ -1,0 +1,258 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    color: #212529;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 50px 60px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 30px;
+    border-bottom: 3px solid #000;
+    margin-bottom: 35px;
+}
+
+.header-left .name {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+.header-left .title {
+    font-size: 16px;
+    color: #495057;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+.header-right {
+    text-align: right;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #495057;
+}
+
+.contact-item .icon {
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+/* Section Styles */
+.section {
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.section:nth-child(2) { animation-delay: 0.1s; }
+.section:nth-child(3) { animation-delay: 0.2s; }
+.section:nth-child(4) { animation-delay: 0.3s; }
+.section:nth-child(5) { animation-delay: 0.4s; }
+.section:nth-child(6) { animation-delay: 0.5s; }
+.section:nth-child(7) { animation-delay: 0.6s; }
+.section:nth-child(8) { animation-delay: 0.7s; }
+.section:nth-child(9) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.section-content {
+    padding-left: 5px;
+}
+
+.section-content p {
+    font-size: 15px;
+    color: #495057;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* Education Styles */
+.education-item {
+    margin-bottom: 20px;
+}
+
+.education-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 5px;
+}
+
+.education-item .institution {
+    font-size: 14px;
+    color: #495057;
+    margin-bottom: 3px;
+}
+
+.education-item .year {
+    font-size: 14px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Skills Styles */
+.skill-category {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.skill-category strong {
+    color: #212529;
+    font-weight: 600;
+}
+
+.skill-category span {
+    color: #495057;
+    margin-left: 5px;
+}
+
+/* Project Styles */
+.project-item {
+    margin-bottom: 15px;
+}
+
+.project-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 6px;
+}
+
+.project-item p {
+    font-size: 14px;
+    color: #495057;
+    line-height: 1.7;
+}
+
+/* List Styles */
+.skills-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.skills-list li {
+    font-size: 15px;
+    color: #495057;
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.skills-list li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: #000;
+    font-size: 18px;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    
+    .container {
+        box-shadow: none;
+        padding: 20px;
+        max-width: 100%;
+    }
+    
+    .section {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        page-break-inside: avoid;
+    }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 25px;
+    }
+    
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-right {
+        text-align: left;
+        margin-top: 15px;
+    }
+    
+    .contact-item {
+        justify-content: flex-start;
+    }
+    
+    .header-left .name {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .header-left .name {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+    
+    .section-title {
+        font-size: 18px;
+    }
+}
